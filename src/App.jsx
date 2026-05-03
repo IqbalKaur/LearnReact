@@ -1,10 +1,13 @@
 import { useState } from 'react'
+import { Routes, Route, Link } from 'react-router-dom'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import Counter from './Counter'
+import TicTacToe from './TicTacToe'
 
-function App() {
+function HomePage() {
   const [count, setCount] = useState(0)
 
   return (
@@ -28,6 +31,10 @@ function App() {
         >
           Count is {count}
         </button>
+        <Link className="game-link" to="/tic-tac-toe">
+          Play Tic Tac Toe
+        </Link>
+        <Counter />
       </section>
 
       <div className="ticks"></div>
@@ -116,6 +123,15 @@ function App() {
       <div className="ticks"></div>
       <section id="spacer"></section>
     </>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/tic-tac-toe" element={<TicTacToe />} />
+    </Routes>
   )
 }
 
